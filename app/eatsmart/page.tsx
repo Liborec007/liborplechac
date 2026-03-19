@@ -142,7 +142,7 @@ Max 120 slov. Přirozený mluvený jazyk.`,
           <select
             value={size}
             onChange={e => setSize(e.target.value)}
-            style={{ padding: '8px 12px', borderRadius: 8, border: '0.5px solid #ccc', fontSize: 14, background: '#fff' }}
+            style={{ padding: '8px 12px', borderRadius: 8, border: '0.5px solid #ccc', fontSize: 14, background: '#fff', color: '#111' }}
           >
             <option value="">Velikost firmy</option>
             <option value="50–200">50–200 zaměstnanců</option>
@@ -152,7 +152,7 @@ Max 120 slov. Přirozený mluvený jazyk.`,
           <select
             value={sector}
             onChange={e => setSector(e.target.value)}
-            style={{ padding: '8px 12px', borderRadius: 8, border: '0.5px solid #ccc', fontSize: 14, background: '#fff' }}
+            style={{ padding: '8px 12px', borderRadius: 8, border: '0.5px solid #ccc', fontSize: 14, background: '#fff', color: '#111' }}
           >
             <option value="">Sektor</option>
             <option value="výroba">Výroba / průmysl</option>
