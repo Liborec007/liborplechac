@@ -177,9 +177,9 @@ export default function Home() {
               Volná kapacita pro Interim od 1. 3. 2027
             </div>
             <h1 className={styles.h1}>
-              Co chceš udělat, udělej hned.
+              Nejdřív lidi. Pak čísla.
               <br />
-              <span className={styles.accent}>Odpočívat se bude ve stáří.</span>
+              <span className={styles.accent}>Výsledky pak přijdou samy.</span>
             </h1>
             <p className={styles.lead}>
               Jsem Libor – provozák z Ostravy, co radši maká, než prezentuje. Od roku 2007 stavím a vedu obchodní
