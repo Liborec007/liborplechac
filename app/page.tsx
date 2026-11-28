@@ -8,7 +8,7 @@ const EMAIL: string = "";
 const TELEFON: string = "";
 const LINKEDIN = "https://www.linkedin.com/in/liborplechac/";
 // Po nahrání fotky do /public nastav např. "/libor.jpg"
-const FOTKA: string | null = null;
+const FOTKA: string | null = "/libor.webp";
 
 const kariera = [
   {
@@ -106,17 +106,66 @@ const ai = [
   },
 ];
 
+const osobni = [
+  {
+    nadpis: "Hory a Beskydy",
+    text: "Nejčastěji mě najdete na trailu v Beskydech. Kopce mi čistí hlavu líp než cokoli jiného.",
+    ikona: <path d="M3 20h18L14 7l-3.5 6-2-3L3 20z" />,
+  },
+  {
+    nadpis: "Rodina a děti",
+    text: "Děti a čas s nimi. Zbytek počká.",
+    ikona: (
+      <>
+        <circle cx="12" cy="7" r="3.2" />
+        <path d="M5.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6" />
+      </>
+    ),
+  },
+  {
+    nadpis: "Dobré jídlo",
+    text: "Mám rád dobré jídlo – i proto mě baví, co stavíme v Eat Smart.",
+    ikona: (
+      <>
+        <path d="M6 3v8M9 3v8M6 11h3M7.5 11v10M17 3c-1.5 0-2.5 2-2.5 5s1 4 2.5 4 2.5-1 2.5-4-1-5-2.5-5zM17 12v9" />
+      </>
+    ),
+  },
+  {
+    nadpis: "Sauna",
+    text: "Sauna udělá v životě klid.",
+    ikona: (
+      <>
+        <path d="M5 21v-9a7 7 0 0114 0v9" />
+        <path d="M9 8c0-1.2-1-1.8-1-3M13 8c0-1.2-1-1.8-1-3" />
+      </>
+    ),
+  },
+  {
+    nadpis: "Posilovna a intervalové běhání",
+    text: "Posilovna a intervaly mě drží ve formě – v nohách i v hlavě. Disciplína, která se přelévá do práce.",
+    ikona: (
+      <>
+        <path d="M6.5 6.5l11 11" />
+        <path d="M4 9l2-2-2-2-2 2 2 2zM20 15l-2 2 2 2 2-2-2-2z" />
+        <path d="M7.5 4.5l2 2M14.5 17.5l2 2" />
+      </>
+    ),
+    wide: true,
+  },
+];
+
 export default function Home() {
   return (
     <div className={styles.page}>
       <nav className={`${styles.wrap} ${styles.nav}`}>
         <a href="#top" className={`${styles.heading} ${styles.brand}`}>Libor Plecháč</a>
         <div className={styles.navLinks}>
-          <a href="#sluzby">Služby</a>
+          <a href="#sluzby">Jak pomůžu</a>
           <a href="#ai">AI pro firmy</a>
           <a href="#coo-klub">COO klub</a>
-          <a href="#kariera">Kariéra</a>
-          <a href="#kontakt" className={styles.navCta}>Kontakt</a>
+          <a href="#clovek">Člověk</a>
+          <a href="#kontakt" className={styles.navCta}>Napište mi</a>
         </div>
       </nav>
 
@@ -128,18 +177,18 @@ export default function Home() {
               Volná kapacita pro interim od 1. 3. 2027
             </div>
             <h1 className={styles.h1}>
-              Provoz, obchod a výsledky.
+              Co chceš udělat, udělej hned.
               <br />
-              <span className={styles.accent}>Ne prezentace.</span>
+              <span className={styles.accent}>Odpočívat se bude ve stáří.</span>
             </h1>
             <p className={styles.lead}>
-              Od roku 2007 vedu obchodní a provozní týmy – od prodejny přes síť 155 lékáren a vlastní firmu po
-              interim COO na pěti trzích. Dnes COO v Eat Smart. Pomáhám firmám nastavit provoz, který vydělává, a
-              dostat AI do každodenní práce.
+              Jsem Libor – provozák z Ostravy, co radši maká, než prezentuje. Od roku 2007 stavím a vedu obchodní
+              a provozní týmy: od prodejny přes síť 155 lékáren po interim COO na pěti trzích. Dnes COO v Eat Smart.
+              Pomůžu vaší firmě nastavit provoz, který vydělává, a dostat AI do každodenní práce.
             </p>
             <div className={styles.buttons}>
               <a href="#kontakt" className={styles.btnPrimary}>Domluvit hovor</a>
-              <a href="#sluzby" className={styles.btnGhost}>Co nabízím</a>
+              <a href="#sluzby" className={styles.btnGhost}>Jak pomůžu</a>
             </div>
           </div>
           <div className={styles.photo}>
@@ -155,7 +204,7 @@ export default function Home() {
         <section className={styles.statsBand}>
           <div className={`${styles.wrap} ${styles.stats}`}>
             {cisla.map((c) => (
-              <div key={c.hodnota}>
+              <div key={c.hodnota} className={styles.stat}>
                 <div className={`${styles.heading} ${styles.statValue}`}>{c.hodnota}</div>
                 <p className={styles.statText}>{c.text}</p>
               </div>
@@ -163,9 +212,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="sluzby" className={`${styles.wrap} ${styles.section}`} style={{ paddingTop: 112 }}>
-          <div className={styles.sectionHead}>
-            <div className={styles.label}>Interim management</div>
+        <section id="sluzby" className={`${styles.wrap} ${styles.section}`}>
+          <div className={`${styles.sectionHead} ${styles.reveal}`}>
+            <div className={styles.label}>Jak pomůžu · interim management</div>
             <h2 className={styles.h2}>
               Firmy nepadají kvůli špatným produktům, ale kvůli operativě, která nestíhá růst.
             </h2>
@@ -176,10 +225,12 @@ export default function Home() {
           </div>
           <div className={styles.cards}>
             {interim.map((s) => (
-              <div key={s.nadpis} className={styles.card}>
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F2B544" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  {s.ikona}
-                </svg>
+              <div key={s.nadpis} className={`${styles.card} ${styles.reveal}`}>
+                <div className={styles.cardIcon}>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3a95b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    {s.ikona}
+                  </svg>
+                </div>
                 <h3>{s.nadpis}</h3>
                 <p>{s.text}</p>
               </div>
@@ -187,8 +238,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="ai" className={`${styles.wrap} ${styles.section}`}>
-          <div className={styles.aiBox}>
+        <section id="ai" className={`${styles.wrap} ${styles.section}`} style={{ paddingTop: 0 }}>
+          <div className={`${styles.aiBox} ${styles.reveal}`}>
             <div className={styles.aiCol}>
               <div className={styles.label}>AI pro firmy</div>
               <h2 className={styles.h2sm}>AI, která ve firmě opravdu pracuje.</h2>
@@ -212,8 +263,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="coo-klub" className={`${styles.wrap} ${styles.section}`}>
-          <div className={styles.club}>
+        <section id="coo-klub" className={`${styles.wrap} ${styles.section}`} style={{ paddingTop: 0 }}>
+          <div className={`${styles.club} ${styles.reveal}`}>
             <div className={styles.clubText}>
               <div className={styles.clubKicker}>Zakládám</div>
               <h2 className={styles.clubTitle}>COO klub</h2>
@@ -231,15 +282,43 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="clovek" className={styles.personal}>
+          <div className={`${styles.wrap} ${styles.personalInner}`}>
+            <div className={`${styles.personalLead} ${styles.reveal}`}>
+              <div className={styles.label}>Člověk za čísly</div>
+              <p className={styles.personalQuote}>
+                Čísla mě živí. Rovnováhu mi dávají <span>hory, rodina a pohyb</span>.
+              </p>
+              <p className={styles.muted}>
+                Nejsem guru od stolu. Abych u téhle práce zůstal celý a vydržel tempo roky, musím umět vypnout.
+                Takhle dobíjím – a stejnou disciplínu beru pak do práce.
+              </p>
+            </div>
+            <div className={styles.personalGrid}>
+              {osobni.map((o) => (
+                <div key={o.nadpis} className={`${styles.facet} ${o.wide ? styles.facetWide : ""} ${styles.reveal}`}>
+                  <div className={styles.facetIcon}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {o.ikona}
+                    </svg>
+                  </div>
+                  <h3>{o.nadpis}</h3>
+                  <p>{o.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="kariera" className={`${styles.wrap} ${styles.career}`}>
-          <div className={styles.careerIntro}>
+          <div className={`${styles.careerIntro} ${styles.reveal}`}>
             <div className={styles.label}>Kariéra</div>
             <h2 className={styles.h2sm}>Čísla jsou můj život.</h2>
             <p className={styles.muted}>
               Mám rád výzvy a měním zajeté standardy. Nit, která se táhne všemi rolemi: odpovědnost za výsledek a
               lidi, kteří ho plní.
             </p>
-            <blockquote className={`${styles.heading} ${styles.quote}`}>„Operativa musí růst rychleji než problémy.“</blockquote>
+            <blockquote className={styles.quote}>„Operativa musí růst rychleji než problémy.“</blockquote>
             <p className={styles.small}>Studuji na Panevropské univerzitě. Mimo práci hory, posilovna, cesty a rodina.</p>
           </div>
           <div className={styles.timeline}>
@@ -259,7 +338,7 @@ export default function Home() {
       <section id="kontakt" className={styles.contactBand}>
         <div className={`${styles.wrap} ${styles.contact}`}>
           <h2 className={styles.contactTitle}>Řešíte provoz, růst nebo AI? Pojďme si zavolat.</h2>
-          <p className={styles.sectionLead}>Interim od 1. 3. 2027 · školení a nasazení AI · COO klub</p>
+          <p className={styles.sectionLead}>interim management od 1. 3. 2027 · školení a nasazení AI · COO klub</p>
           <div className={styles.buttons}>
             {EMAIL && <a href={`mailto:${EMAIL}`} className={styles.btnPrimary}>{EMAIL}</a>}
             {TELEFON && <a href={`tel:${TELEFON.replace(/\s/g, "")}`} className={styles.btnGhost}>{TELEFON}</a>}
