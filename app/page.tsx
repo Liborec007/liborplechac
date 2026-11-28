@@ -132,16 +132,6 @@ const osobni = [
     ),
   },
   {
-    nadpis: "Sauna",
-    text: "Sauna udělá v životě klid.",
-    ikona: (
-      <>
-        <path d="M5 21v-9a7 7 0 0114 0v9" />
-        <path d="M9 8c0-1.2-1-1.8-1-3M13 8c0-1.2-1-1.8-1-3" />
-      </>
-    ),
-  },
-  {
     nadpis: "Posilovna a intervalové běhání",
     text: "Posilovna a intervaly mě drží ve formě – v nohách i v hlavě. Disciplína, která se přelévá do práce.",
     ikona: (
@@ -151,7 +141,6 @@ const osobni = [
         <path d="M7.5 4.5l2 2M14.5 17.5l2 2" />
       </>
     ),
-    wide: true,
   },
 ];
 
@@ -296,7 +285,7 @@ export default function Home() {
             </div>
             <div className={styles.personalGrid}>
               {osobni.map((o) => (
-                <div key={o.nadpis} className={`${styles.facet} ${o.wide ? styles.facetWide : ""} ${styles.reveal}`}>
+                <div key={o.nadpis} className={`${styles.facet} ${styles.reveal}`}>
                   <div className={styles.facetIcon}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       {o.ikona}
