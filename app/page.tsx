@@ -15,7 +15,7 @@ const kariera = [
     obdobi: "4/2026 –",
     role: "Chief Operations Officer · Eat Smart (HOPI Group)",
     popis:
-      "Firemní stravování přes 95+ chytrých lednic, 50 000+ jídel měsíčně. Úkol: aby spolehlivost rostla rychleji než ambice. AI predikce obratu.",
+      "Firemní stravování přes 100+ chytrých lednic, 50 000+ jídel měsíčně. Úkol: aby spolehlivost rostla rychleji než ambice. AI predikce obratu.",
     aktualni: true,
   },
   {
@@ -57,8 +57,8 @@ const kariera = [
 
 const cisla = [
   { hodnota: "155", text: "lékáren v síti Pilulka, kterou jsem řídil a budoval" },
-  { hodnota: "5 trhů", text: "jako interim COO – CZ, SK, AT, DE a nově PL" },
-  { hodnota: "95+", text: "chytrých lednic a 50 000+ jídel měsíčně v Eat Smart" },
+  { hodnota: "5 trhů", text: "jako Interim COO – CZ, SK, AT, DE a nově PL" },
+  { hodnota: "100+", text: "chytrých lednic a 50 000+ jídel měsíčně v Eat Smart" },
   { hodnota: "3 měsíce", text: "od výběru dodavatele po první funkční výdejní box" },
 ];
 
@@ -174,7 +174,7 @@ export default function Home() {
           <div className={styles.heroText}>
             <div className={styles.badge}>
               <span className={styles.dot} />
-              Volná kapacita pro interim od 1. 3. 2027
+              Volná kapacita pro Interim od 1. 3. 2027
             </div>
             <h1 className={styles.h1}>
               Co chceš udělat, udělej hned.
@@ -183,7 +183,7 @@ export default function Home() {
             </h1>
             <p className={styles.lead}>
               Jsem Libor – provozák z Ostravy, co radši maká, než prezentuje. Od roku 2007 stavím a vedu obchodní
-              a provozní týmy: od prodejny přes síť 155 lékáren po interim COO na pěti trzích. Dnes COO v Eat Smart.
+              a provozní týmy: od prodejny přes síť 155 lékáren po Interim COO na pěti trzích. Dnes COO v Eat Smart.
               Pomůžu vaší firmě nastavit provoz, který vydělává, a dostat AI do každodenní práce.
             </p>
             <div className={styles.buttons}>
@@ -214,12 +214,12 @@ export default function Home() {
 
         <section id="sluzby" className={`${styles.wrap} ${styles.section}`}>
           <div className={`${styles.sectionHead} ${styles.reveal}`}>
-            <div className={styles.label}>Jak pomůžu · interim management</div>
+            <div className={styles.label}>Jak pomůžu · Interim management</div>
             <h2 className={styles.h2}>
               Firmy nepadají kvůli špatným produktům, ale kvůli operativě, která nestíhá růst.
             </h2>
             <p className={styles.sectionLead}>
-              To mě naučily tři roky interim managementu. Nastoupím na dobu určitou, popíšu strukturu a kompetence,
+              To mě naučily tři roky Interim managementu. Nastoupím na dobu určitou, popíšu strukturu a kompetence,
               nastavím provoz, KPI a obchodní strategii a předám to funkční. K dispozici od 1. 3. 2027.
             </p>
           </div>
@@ -337,8 +337,8 @@ export default function Home() {
 
       <section id="kontakt" className={styles.contactBand}>
         <div className={`${styles.wrap} ${styles.contact}`}>
-          <h2 className={styles.contactTitle}>Řešíte provoz, růst nebo AI? Pojďme si zavolat.</h2>
-          <p className={styles.sectionLead}>interim management od 1. 3. 2027 · školení a nasazení AI · COO klub</p>
+          <h2 className={styles.contactTitle}>Řešíte provoz, růst nebo AI? Kontaktujte mě.</h2>
+          <p className={styles.sectionLead}>Interim management od 1. 3. 2027 · školení a nasazení AI · COO klub</p>
           <div className={styles.buttons}>
             {EMAIL && <a href={`mailto:${EMAIL}`} className={styles.btnPrimary}>{EMAIL}</a>}
             {TELEFON && <a href={`tel:${TELEFON.replace(/\s/g, "")}`} className={styles.btnGhost}>{TELEFON}</a>}
