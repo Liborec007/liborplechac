@@ -19,37 +19,37 @@ const kariera = [
     aktualni: true,
   },
   {
-    obdobi: "9/2025 – 3/2026",
+    obdobi: "9/2025–3/2026",
     role: "Business Development · LOKNI",
     popis: "Koordinace projektů a rozvoj obchodu.",
   },
   {
-    obdobi: "12/2024 – 11/2025",
+    obdobi: "12/2024–11/2025",
     role: "Interim COO · Trdlokafe / TWIST",
     popis:
       "Řízení provozu zemí CZ, SK, AT, DE a centrály, B2C marketing, otevření polského trhu a expanzní strategie. Nová brand identita, růst obratu a efektivity týmu.",
   },
   {
-    obdobi: "5/2024 – 11/2024",
+    obdobi: "5/2024–11/2024",
     role: "Interim manager · HPmarket.cz",
     popis:
       "Popis oddělení, revize náplní práce, kompetence a odpovědnosti, obchodní strategie, vize firmy.",
   },
   {
-    obdobi: "12/2021 – 11/2025",
+    obdobi: "12/2021–11/2025",
     role: "CEO a spoluzakladatel · PH Carrier",
     popis:
       "Denní operativa a reporting, poslední míle k zákazníkovi, procesy a otáčka skladu, finanční řízení, nábor.",
   },
   {
-    obdobi: "12/2014 – 8/2021",
+    obdobi: "12/2014–8/2021",
     role: "Ředitel sítě poboček · Pilulka",
     popis:
-      "155 vlastních a partnerských lékáren, 5 regionálních manažerů, odpovědnost za EBITDA. Akvizice a výstavba sítě, výdej online objednávek, výdejní boxy CZ/SK – první funkční box 3 měsíce od výběru dodavatele.",
+      "155 vlastních a partnerských lékáren, 5 regionálních manažerů, odpovědnost za EBITDA. Akvizice a výstavba sítě, výdej online objednávek, výdejní boxy CZ/SK. První funkční box 3 měsíce od výběru dodavatele.",
   },
-  { obdobi: "2/2013 – 11/2014", role: "Area Retail Sales Manager · Sectron Mobil" },
+  { obdobi: "2/2013–11/2014", role: "Area Retail Sales Manager · Sectron Mobil" },
   {
-    obdobi: "2007 – 2013",
+    obdobi: "2007–2013",
     role: "T-Mobile",
     popis: "Data specialist → zástupce vedoucího prodejen → vedoucí prodejny.",
   },
@@ -57,7 +57,7 @@ const kariera = [
 
 const cisla = [
   { hodnota: "155", text: "lékáren v síti Pilulka, kterou jsem řídil a budoval" },
-  { hodnota: "5 trhů", text: "jako Interim COO – CZ, SK, AT, DE a nově PL" },
+  { hodnota: "5 trhů", text: "jako Interim COO: CZ, SK, AT, DE a nově PL" },
   { hodnota: "100+", text: "chytrých lednic a 50 000+ jídel měsíčně v Eat Smart" },
   { hodnota: "3 měsíce", text: "od výběru dodavatele po první funkční výdejní box" },
 ];
@@ -94,11 +94,11 @@ const interim = [
 const ai = [
   {
     nadpis: "Školení AI pro vedení a týmy",
-    text: "Praktické workshopy na vašich reálných úlohách – e-maily, reporty, analýzy, plánování.",
+    text: "Praktické workshopy na vašich reálných úlohách: e-maily, reporty, analýzy, plánování.",
   },
   {
     nadpis: "Nasazení AI asistentů a botů",
-    text: "Boti napojení na vaše data a nástroje – zákaznická podpora, interní dotazy, provozní hlášení.",
+    text: "Boti napojení na vaše data a nástroje, třeba zákaznická podpora, interní dotazy, provozní hlášení.",
   },
   {
     nadpis: "Automatizace reportingu a provozu",
@@ -124,7 +124,7 @@ const osobni = [
   },
   {
     nadpis: "Dobré jídlo",
-    text: "Mám rád dobré jídlo – i proto mě baví, co stavíme v Eat Smart.",
+    text: "Mám rád dobré jídlo. I proto mě baví, co stavíme v Eat Smart.",
     ikona: (
       <>
         <path d="M6 3v8M9 3v8M6 11h3M7.5 11v10M17 3c-1.5 0-2.5 2-2.5 5s1 4 2.5 4 2.5-1 2.5-4-1-5-2.5-5zM17 12v9" />
@@ -133,7 +133,7 @@ const osobni = [
   },
   {
     nadpis: "Posilovna a intervalové běhání",
-    text: "Posilovna a intervaly mě drží ve formě – v nohách i v hlavě. Disciplína, která se přelévá do práce.",
+    text: "Posilovna a intervaly mě drží ve formě, v nohách i v hlavě. Disciplína, která se přelévá do práce.",
     ikona: (
       <>
         <path d="M6.5 6.5l11 11" />
@@ -144,12 +144,46 @@ const osobni = [
   },
 ];
 
+const potize = [
+  {
+    problem: "Rosteme, ale provoz nestíhá. Víc zákazníků znamená víc chaosu, reklamací a hašení.",
+    reseni: "Nastavím procesy a odpovědnosti tak, aby spolehlivost rostla rychleji než objem.",
+    zkusenost: "Eat Smart · 100+ lednic, 50 000+ jídel měsíčně",
+  },
+  {
+    problem: "Některé pobočky prodělávají a nikdo přesně neví proč.",
+    reseni: "Každou jednotku rozložím na prodej, provoz a logistiku, najdu slabé místo a nastavím KPI, které se opravdu sledují.",
+    zkusenost: "Pilulka · 155 lékáren, odpovědnost za EBITDA",
+  },
+  {
+    problem: "Chceme na nový trh nebo otevřít další pobočky, ale bojíme se drahých chyb.",
+    reseni: "Expanzní strategie, akvizice, standardy pro každé nové místo a rozjezd v reálném termínu.",
+    zkusenost: "Interim COO · otevření Polska, akvizice lékáren",
+  },
+  {
+    problem: "Firma stojí na majiteli. Bez něj se nic nerozhodne a všechno jde přes jeden telefon.",
+    reseni: "Popíšu strukturu, kompetence a směrnice, aby tým rozhodoval sám a majitel řídil firmu, ne provoz.",
+    zkusenost: "HPmarket.cz, Trdlokafe / TWIST",
+  },
+  {
+    problem: "Reporty se dělají ručně, čísla nikdo nečte a rozhoduje se podle pocitu.",
+    reseni: "Denní reporting a pár KPI, které řeknou, co dělat zítra. Žádné tabulky, které nikdo neotevře.",
+    zkusenost: "PH Carrier · denní operativa a reporting",
+  },
+  {
+    problem: "O AI se mluví všude, ale u nás ji nikdo reálně nepoužívá.",
+    reseni: "Školení na vašich úlohách a nasazení botů a automatizací, které šetří hodiny týdně.",
+    zkusenost: "Eat Smart · AI predikce prodejů lednic",
+  },
+];
+
 export default function Home() {
   return (
     <div className={styles.page}>
       <nav className={`${styles.wrap} ${styles.nav}`}>
         <a href="#top" className={`${styles.heading} ${styles.brand}`}>Libor Plecháč</a>
         <div className={styles.navLinks}>
+          <a href="#potize">Co řeším</a>
           <a href="#sluzby">Jak pomůžu</a>
           <a href="#ai">AI pro firmy</a>
           <a href="#coo-klub">COO klub</a>
@@ -171,7 +205,7 @@ export default function Home() {
               <span className={styles.accent}>Výsledky pak přijdou samy.</span>
             </h1>
             <p className={styles.lead}>
-              Jsem Libor – provozák z Ostravy, co radši maká, než prezentuje. Od roku 2007 stavím a vedu obchodní
+              Jsem Libor, provozák z Ostravy, co radši maká, než prezentuje. Od roku 2007 stavím a vedu obchodní
               a provozní týmy: od prodejny přes síť 155 lékáren po Interim COO na pěti trzích. Dnes COO v Eat Smart.
               Pomůžu vaší firmě nastavit provoz, který vydělává, a dostat AI do každodenní práce.
             </p>
@@ -201,7 +235,27 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="sluzby" className={`${styles.wrap} ${styles.section}`}>
+        <section id="potize" className={`${styles.wrap} ${styles.section}`}>
+          <div className={`${styles.sectionHead} ${styles.reveal}`}>
+            <div className={styles.label}>Poznáváte se?</div>
+            <h2 className={styles.h2}>Tohle řeší většina firem, za kterými chodím. Já už jsem to řešil.</h2>
+          </div>
+          <div className={styles.painGrid}>
+            {potize.map((p) => (
+              <div key={p.problem} className={`${styles.pain} ${styles.reveal}`}>
+                <p className={`${styles.heading} ${styles.painQuote}`}>„{p.problem}“</p>
+                <p className={styles.painFix}>{p.reseni}</p>
+                <div className={styles.painProof}>{p.zkusenost}</div>
+              </div>
+            ))}
+          </div>
+          <div className={styles.painCta}>
+            <span>Našli jste se aspoň v jednom bodě?</span>
+            <a href="#kontakt" className={styles.btnPrimary}>Pojďme to probrat</a>
+          </div>
+        </section>
+
+        <section id="sluzby" className={`${styles.wrap} ${styles.section}`} style={{ paddingTop: 0 }}>
           <div className={`${styles.sectionHead} ${styles.reveal}`}>
             <div className={styles.label}>Jak pomůžu · Interim management</div>
             <h2 className={styles.h2}>
@@ -233,7 +287,7 @@ export default function Home() {
               <div className={styles.label}>AI pro firmy</div>
               <h2 className={styles.h2sm}>AI, která ve firmě opravdu pracuje.</h2>
               <p className={styles.sectionLead}>
-                AI používám denně v řízení provozu – od reportingu po predikci prodejů. Naučím váš tým totéž a
+                AI používám denně v řízení provozu, od reportingu po predikci prodejů. Naučím váš tým totéž a
                 nasadím nástroje, které ušetří hodiny práce týdně.
               </p>
               <a href="#kontakt" className={styles.btnPrimary}>Chci školení nebo nasazení</a>
@@ -259,7 +313,7 @@ export default function Home() {
               <h2 className={styles.clubTitle}>COO klub</h2>
               <p className={styles.clubLead}>
                 Komunita provozních ředitelů v Česku. Pravidelná setkání, sdílení praxe a čísel mezi lidmi, kteří
-                řeší to samé – jak firmu dostat do chodu a udržet ji ziskovou.
+                řeší to samé: jak firmu dostat do chodu a udržet ji ziskovou.
               </p>
               <div className={styles.cities}>
                 {["Ostrava", "Brno", "Praha", "Plzeň"].map((m) => (
@@ -280,7 +334,7 @@ export default function Home() {
               </p>
               <p className={styles.muted}>
                 Nejsem guru od stolu. Abych u téhle práce zůstal celý a vydržel tempo roky, musím umět vypnout.
-                Takhle dobíjím – a stejnou disciplínu beru pak do práce.
+                Takhle dobíjím a stejnou disciplínu beru pak do práce.
               </p>
             </div>
             <div className={styles.personalGrid}>
