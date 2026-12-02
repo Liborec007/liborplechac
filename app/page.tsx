@@ -4,54 +4,63 @@ import styles from "./page.module.css";
 
 
 // Prázdný řetězec = tlačítko se nezobrazí
-const EMAIL: string = "";
-const TELEFON: string = "";
+const EMAIL: string = "p.libor@gmail.com";
+const TELEFON: string = "+420 732 13 12 11";
 const LINKEDIN = "https://www.linkedin.com/in/liborplechac/";
 // Po nahrání fotky do /public nastav např. "/libor.jpg"
 const FOTKA: string | null = "/libor.webp";
 
 const kariera = [
   {
-    obdobi: "4/2026 –",
+    obdobi: "od 4/2026",
     role: "Chief Operations Officer · Eat Smart (HOPI Group)",
     popis:
-      "Firemní stravování přes 100+ chytrých lednic, 50 000+ jídel měsíčně. Úkol: aby spolehlivost rostla rychleji než ambice. AI predikce obratu.",
+      "Celý provoz sítě 100+ chytrých lednic s čerstvými jídly: logistika, naskladnění, kvalita, odpisy. Sjednocené procesy, forecasting poptávky, pilot vlastní dopravy a vlastní AI agenti pro reporty a analýzy prodejů.",
     aktualni: true,
   },
   {
     obdobi: "9/2025–3/2026",
     role: "Business Development · LOKNI",
-    popis: "Koordinace projektů a rozvoj obchodu.",
+    popis: "Firemní klienti od prvního kontaktu po uzavření spolupráce, nabídky a obchodní reporting pro CEO.",
   },
   {
     obdobi: "12/2024–11/2025",
     role: "Interim COO · Trdlokafe / TWIST",
     popis:
-      "Řízení provozu zemí CZ, SK, AT, DE a centrály, B2C marketing, otevření polského trhu a expanzní strategie. Nová brand identita, růst obratu a efektivity týmu.",
+      "Odpovědnost rozšířená z ČR na 5 zemí (CZ, SK, AT, DE, PL) během 3 měsíců. Vstup na polský trh, nová brand identita a B2C marketing, nová organizační struktura a směrnice.",
   },
   {
     obdobi: "5/2024–11/2024",
     role: "Interim manager · HPmarket.cz",
     popis:
-      "Popis oddělení, revize náplní práce, kompetence a odpovědnosti, obchodní strategie, vize firmy.",
+      "Popis oddělení, revize pracovních náplní, kompetence a odpovědnosti. Nová obchodní strategie a plán dlouhodobého růstu obratu.",
   },
   {
-    obdobi: "12/2021–11/2025",
+    obdobi: "12/2021–2/2025",
     role: "CEO a spoluzakladatel · PH Carrier",
     popis:
-      "Denní operativa a reporting, poslední míle k zákazníkovi, procesy a otáčka skladu, finanční řízení, nábor.",
+      "Založení a řízení firmy: směřování, finance, nábor. Denní operativa a reporting, rychlá otáčka skladu a doručení k zákazníkovi.",
   },
   {
     obdobi: "12/2014–8/2021",
-    role: "Ředitel sítě poboček · Pilulka",
+    role: "Ředitel sítě poboček · Pilulka Lékárny",
     popis:
-      "155 vlastních a partnerských lékáren, 5 regionálních manažerů, odpovědnost za EBITDA. Akvizice a výstavba sítě, výdej online objednávek, výdejní boxy CZ/SK. První funkční box 3 měsíce od výběru dodavatele.",
+      "Síť jsem budoval od nuly. První lékárnu jsem sám vybral, koupil a spustil. Pak 155 vlastních a partnerských lékáren, 5 regionálních manažerů, odpovědnost za EBITDA, sklady a cash flow. Výdejní boxy CZ/SK: první box v provozu 3 měsíce od výběru dodavatele.",
   },
-  { obdobi: "2/2013–11/2014", role: "Area Retail Sales Manager · Sectron Mobil" },
   {
-    obdobi: "2007–2013",
+    obdobi: "2/2013–11/2014",
+    role: "Area Retail Sales Manager · Sectron Mobil",
+    popis: "Vedení 10 partnerských prodejen T-Mobile. 2× ocenění Partnerská pobočka roku.",
+  },
+  {
+    obdobi: "9/2006–3/2013",
     role: "T-Mobile",
-    popis: "Data specialist → zástupce vedoucího prodejen → vedoucí prodejny.",
+    popis: "Od shop asistenta přes data specialistu a zástupce vedoucího po vedoucího prodejny. Tým 10 lidí, pobočka na 2. místě v ČR.",
+  },
+  {
+    obdobi: "2005–2006",
+    role: "Quality Control Manager · faria",
+    popis: "Kontrola kvality a první manažerská zkušenost hned po škole.",
   },
 ];
 
@@ -205,7 +214,7 @@ export default function Home() {
               <span className={styles.accent}>Výsledky pak přijdou samy.</span>
             </h1>
             <p className={styles.lead}>
-              Jsem Libor, provozák z Ostravy, co radši maká, než prezentuje. Od roku 2007 stavím a vedu obchodní
+              Jsem Libor, provozák z Ostravy, co radši maká, než prezentuje. Od roku 2006 stavím a vedu obchodní
               a provozní týmy: od prodejny přes síť 155 lékáren po Interim COO na pěti trzích. Dnes COO v Eat Smart.
               Pomůžu vaší firmě nastavit provoz, který vydělává, a dostat AI do každodenní práce.
             </p>
@@ -362,7 +371,7 @@ export default function Home() {
               lidi, kteří ho plní.
             </p>
             <blockquote className={styles.quote}>„Operativa musí růst rychleji než problémy.“</blockquote>
-            <p className={styles.small}>Studuji na Panevropské univerzitě. Mimo práci hory, posilovna, cesty a rodina.</p>
+            <p className={styles.small}>Bc. v oboru Podnikání a management, teď studuji navazující Ing. na Panevropské univerzitě. Mimo práci hory, posilovna, cesty a rodina.</p>
           </div>
           <div className={styles.timeline}>
             {kariera.map((k) => (
