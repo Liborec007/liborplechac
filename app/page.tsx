@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 
 // Prázdný řetězec = tlačítko se nezobrazí
 const EMAIL: string = "p.libor@gmail.com";
-const TELEFON: string = "+420 732 13 12 11";
+const TELEFON: string = "";
 const LINKEDIN = "https://www.linkedin.com/in/liborplechac/";
 // Po nahrání fotky do /public nastav např. "/libor.jpg"
 const FOTKA: string | null = "/libor.webp";
