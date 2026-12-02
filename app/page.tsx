@@ -248,6 +248,9 @@ export default function Home() {
           <div className={`${styles.sectionHead} ${styles.reveal}`}>
             <div className={styles.label}>Poznáváte se?</div>
             <h2 className={styles.h2}>Tohle řeší většina firem, za kterými chodím. Já už jsem to řešil.</h2>
+            <p className={styles.sectionLead}>
+              Nepřijdu jen hasit za vás. Poradím vám, jak si změnu řídit sami, aby vydržela i ve chvíli, kdy už u vás nebudu.
+            </p>
           </div>
           <div className={styles.painGrid}>
             {potize.map((p) => (
@@ -259,7 +262,7 @@ export default function Home() {
             ))}
           </div>
           <div className={styles.painCta}>
-            <span>Našli jste se aspoň v jednom bodě?</span>
+            <span>Našli jste se aspoň v jednom bodě? Poradím vám, jak si změnu řídit sami.</span>
             <a href="#kontakt" className={styles.btnPrimary}>Pojďme to probrat</a>
           </div>
         </section>
