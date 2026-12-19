@@ -2,6 +2,7 @@
 // Kontakty a fotku uprav v konstantách níže.
 import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import Beskydy from "./Beskydy";
+import Formular from "./Formular";
 import Nav from "./Nav";
 import styles from "./page.module.css";
 
@@ -13,6 +14,10 @@ const barlowSemi = Barlow_Semi_Condensed({ variable: "--font-title", subsets: ["
 const EMAIL: string = "";
 const TELEFON: string = "";
 const LINKEDIN = "https://www.linkedin.com/in/liborplechac/";
+// Formulář se ukáže, až když je ve Vercelu nastavené odesílání (viz app/api/kontakt/route.ts).
+// Stránka je statická, po změně proměnných je potřeba web znovu nasadit.
+const FORMULAR = Boolean(process.env.RESEND_API_KEY && process.env.KONTAKT_EMAIL);
+
 // Portrét s průhledným pozadím, stojí na žluté ploše
 const FOTKA = "/libor-vyrez.webp";
 
@@ -276,7 +281,7 @@ export default function Home() {
                 Komunita provozních ředitelů v Česku. Pravidelná setkání, sdílení praxe a čísel mezi lidmi, kteří
                 řeší to samé: jak firmu dostat do chodu a udržet ji ziskovou.
               </p>
-              <a href={EMAIL ? `mailto:${EMAIL}?subject=COO%20klub` : LINKEDIN} className={styles.btn}>Chci být u zrodu</a>
+              <a href={FORMULAR ? "#kontakt" : EMAIL ? `mailto:${EMAIL}?subject=COO%20klub` : LINKEDIN} className={styles.btn}>Chci být u zrodu</a>
             </div>
             <ul className={styles.mesta}>
               {["Ostrava", "Brno", "Praha", "Plzeň"].map((m) => (
@@ -345,14 +350,19 @@ export default function Home() {
 
       <section id="kontakt" className={styles.kontakt}>
         <div className={`${styles.wrap} ${styles.section}`}>
-          <h2>Řešíte provoz, růst nebo AI? Kontaktujte mě.</h2>
-          <p className={styles.lead}>Interim management od 1. 3. 2027 · školení a nasazení AI · COO klub</p>
-          <div className={styles.buttons}>
-            {EMAIL && <a href={`mailto:${EMAIL}`} className={styles.btnZluty}>{EMAIL}</a>}
-            {TELEFON && <a href={`tel:${TELEFON.replace(/\s/g, "")}`} className={styles.btnLine}>{TELEFON}</a>}
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={EMAIL ? styles.btnLine : styles.btnZluty}>
-              {EMAIL ? "LinkedIn" : "Napište mi na LinkedIn"}
-            </a>
+          <div className={FORMULAR ? styles.dvaSloupce : undefined}>
+            <div>
+              <h2>Řešíte provoz, růst nebo AI? Kontaktujte mě.</h2>
+              <p className={styles.lead}>Interim management od 1. 3. 2027 · školení a nasazení AI · COO klub</p>
+              <div className={styles.buttons}>
+                {EMAIL && <a href={`mailto:${EMAIL}`} className={styles.btnLine}>{EMAIL}</a>}
+                {TELEFON && <a href={`tel:${TELEFON.replace(/\s/g, "")}`} className={styles.btnLine}>{TELEFON}</a>}
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={FORMULAR || EMAIL ? styles.btnLine : styles.btnZluty}>
+                  {FORMULAR || EMAIL ? "LinkedIn" : "Napište mi na LinkedIn"}
+                </a>
+              </div>
+            </div>
+            {FORMULAR && <Formular />}
           </div>
           <footer>
             <span>© 2026 Libor Plecháč · Ostrava</span>
