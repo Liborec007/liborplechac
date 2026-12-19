@@ -66,8 +66,8 @@ export default function Formular() {
           <input name="email" type="email" autoComplete="email" maxLength={200} required />
         </label>
         <label>
-          Telefon (nepovinný)
-          <input name="telefon" type="tel" autoComplete="tel" maxLength={30} />
+          Telefon
+          <input name="telefon" type="tel" autoComplete="tel" maxLength={30} required />
         </label>
       </div>
       <label>

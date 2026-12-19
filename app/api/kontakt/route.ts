@@ -28,7 +28,9 @@ export async function POST(req: Request) {
   if (!jmeno || jmeno.length > 100) return chyba("Vyplňte prosím jméno.", 400);
   if (email.length > 200 || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email))
     return chyba("Zkontrolujte prosím e-mail, nevypadá správně.", 400);
-  if (telefon.length > 30) return chyba("Zkontrolujte prosím telefon.", 400);
+  // Aspoň 9 číslic, povolené jsou i mezery, +, pomlčky, tečky, lomítka a závorky
+  if (telefon.length > 30 || !/^[\d\s+().\/-]+$/.test(telefon) || telefon.replace(/\D/g, "").length < 9)
+    return chyba("Zkontrolujte prosím telefon, má mít aspoň 9 číslic.", 400);
   if (!TEMATA.includes(tema)) return chyba("Vyberte prosím téma.", 400);
   if (!zprava) return chyba("Napište prosím, co řešíte.", 400);
   if (zprava.length > 5000) return chyba("Zpráva je moc dlouhá. Zkraťte ji prosím pod 5 000 znaků.", 400);
@@ -42,7 +44,7 @@ export async function POST(req: Request) {
         to: [komu],
         reply_to: email,
         subject: `${tema}: ${jmeno}`,
-        text: `${zprava}\n\n---\nJméno: ${jmeno}\nE-mail: ${email}\nTelefon: ${telefon || "neuveden"}\nTéma: ${tema}`,
+        text: `${zprava}\n\n---\nJméno: ${jmeno}\nE-mail: ${email}\nTelefon: ${telefon}\nTéma: ${tema}`,
       }),
       signal: AbortSignal.timeout(10_000),
     });
