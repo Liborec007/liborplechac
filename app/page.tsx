@@ -195,7 +195,7 @@ export default function Home() {
                 <a href="#kontakt" className={styles.btn}>Domluvit hovor</a>
                 <a href="#sluzby" className={styles.btnLine}>Jak pomůžu</a>
               </div>
-              <p className={styles.volno}>Volná kapacita pro Interim od 1. 3. 2027</p>
+              <p className={styles.volno}>Volná kapacita dle dohody a náročnosti</p>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={styles.portret} src={FOTKA} alt="Libor Plecháč" width={761} height={944} fetchPriority="high" />
@@ -238,7 +238,7 @@ export default function Home() {
               <h2>Firmy nepadají kvůli špatným produktům, ale kvůli operativě, která nestíhá růst.</h2>
               <p className={styles.lead}>
                 To mě naučily tři roky Interim managementu. Nastoupím na dobu určitou, popíšu strukturu a kompetence,
-                nastavím provoz, KPI a obchodní strategii a předám to funkční. K dispozici od 1. 3. 2027.
+                nastavím provoz, KPI a obchodní strategii a předám to funkční. Volná kapacita dle dohody a náročnosti.
               </p>
             </div>
             <div className={styles.trojice}>
@@ -353,7 +353,7 @@ export default function Home() {
           <div className={FORMULAR ? styles.dvaSloupce : undefined}>
             <div>
               <h2>Řešíte provoz, růst nebo AI? Kontaktujte mě.</h2>
-              <p className={styles.lead}>Interim management od 1. 3. 2027 · školení a nasazení AI · COO klub</p>
+              <p className={styles.lead}>Interim management · školení a nasazení AI · COO klub</p>
               <div className={styles.buttons}>
                 {EMAIL && <a href={`mailto:${EMAIL}`} className={styles.btnLine}>{EMAIL}</a>}
                 {TELEFON && <a href={`tel:${TELEFON.replace(/\s/g, "")}`} className={styles.btnLine}>{TELEFON}</a>}
