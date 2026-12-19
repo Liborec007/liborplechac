@@ -22,7 +22,7 @@ export default function Nav() {
       onKeyDown={(e) => e.key === "Escape" && zavrit()}
     >
       <div className={`${styles.wrap} ${styles.navInner}`}>
-        <a href="#top" onClick={zavrit} className={`${styles.heading} ${styles.brand}`}>Libor Plecháč</a>
+        <a href="#top" onClick={zavrit} className={styles.brand}>Libor Plecháč</a>
         <div id="menu" className={`${styles.navLinks} ${otevreno ? styles.navOpen : ""}`}>
           {odkazy.map((o) => (
             <a key={o.href} href={o.href} onClick={zavrit}>{o.text}</a>
