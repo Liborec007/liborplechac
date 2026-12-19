@@ -87,30 +87,26 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 32px;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 20px;
-  padding-bottom: 20px;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: saturate(140%) blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
+  border-bottom: 1px solid var(--line2);
 }
-.brand { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-.navLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 15px; }
+.navInner { display: flex; align-items: center; gap: 26px; min-height: 72px; }
+.brand { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin-right: auto; }
+.navLinks { display: flex; align-items: center; gap: 26px; font-size: 15px; }
 .navLinks a { color: var(--muted); transition: color 0.15s; }
 .navLinks a:hover { color: var(--text); }
 .navCta {
-  color: #1a130a !important;
+  color: #1a130a;
   background: var(--amber);
   padding: 8px 18px;
   border-radius: 999px;
+  font-size: 15px;
   font-weight: 600;
+  white-space: nowrap;
 }
 .navCta:hover { background: var(--amber-bright); }
+.navToggle { display: none; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -460,6 +456,22 @@
   .careerIntro { position: static; }
   .painGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 860px) {
+  .navInner { gap: 12px; min-height: 64px; }
+  .navToggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; margin-right: -10px;
+    background: none; border: 0; color: var(--text); cursor: pointer;
+  }
+  .navLinks { display: none; }
+  .navOpen {
+    position: absolute; top: 100%; left: 0; right: 0;
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px 32px 16px;
+    background: var(--bg2); border-bottom: 1px solid var(--line);
+  }
+  .navOpen a { padding: 13px 0; font-size: 17px; color: var(--text); }
+}
 @media (max-width: 760px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat { padding: 32px 20px; }
@@ -470,7 +482,7 @@
 }
 @media (max-width: 560px) {
   .wrap { padding-left: 20px; padding-right: 20px; }
-  .navLinks { gap: 6px 18px; font-size: 14px; }
+  .navOpen { padding-left: 20px; padding-right: 20px; }
   .stats { grid-template-columns: minmax(0, 1fr); }
   .stat { border-left: 0; padding-left: 0; }
   .personalGrid { grid-template-columns: 1fr; }

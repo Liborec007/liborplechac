@@ -24,19 +24,20 @@ const AVATAR_COLORS = [
   { bg: '#FAECE7', color: '#993C1D' },
 ]
 
-async function callClaude(prompt: string): Promise<string> {
+async function callClaude(prompt: string, password: string): Promise<string> {
   const res = await fetch('/api/claude', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      messages: [{ role: 'user', content: prompt }],
-    }),
+    // Hlavička smí obsahovat jen ASCII, heslo proto bez diakritiky
+    headers: { 'Content-Type': 'application/json', 'x-eatsmart-password': password },
+    body: JSON.stringify({ prompt }),
   })
   const data = await res.json()
+  if (!res.ok) throw new Error(data.error)
   return data.content?.map((b: { text?: string }) => b.text ?? '').join('') ?? ''
 }
 
 export default function EatSmartPage() {
+  const [password, setPassword] = useState('')
   const [city, setCity] = useState('')
   const [size, setSize] = useState('')
   const [sector, setSector] = useState('')
@@ -76,12 +77,12 @@ Odpověz POUZE ve formátu JSON (žádný text před nebo za):
 }`
 
     try {
-      const text = await callClaude(prompt)
+      const text = await callClaude(prompt, password)
       const clean = text.replace(/```json|```/g, '').trim()
       const parsed = JSON.parse(clean)
       setCompanies(parsed.companies ?? [])
-    } catch {
-      alert('Chyba při hledání. Zkus to znovu.')
+    } catch (e) {
+      alert(`Hledání se nepovedlo. ${e instanceof Error ? e.message : ''}`)
     }
     setLoading(false)
   }
@@ -108,10 +109,10 @@ Max 120 slov. Přirozený mluvený jazyk.`,
     }
 
     try {
-      const text = await callClaude(prompts[type])
+      const text = await callClaude(prompts[type], password)
       setGenerated(prev => ({ ...prev, [key]: text.trim() }))
-    } catch {
-      alert('Chyba při generování. Zkus to znovu.')
+    } catch (e) {
+      alert(`Generování se nepovedlo. ${e instanceof Error ? e.message : ''}`)
     }
     setGenerating(prev => ({ ...prev, [key]: false }))
   }
@@ -131,6 +132,15 @@ Max 120 slov. Přirozený mluvený jazyk.`,
       </p>
 
       <div style={{ background: '#fff', border: '0.5px solid #e0e0e0', borderRadius: 12, padding: 20, marginBottom: 24 }}>
+        <input
+          type="password"
+          value={password}
+          onChange={e => setPassword(e.target.value)}
+          placeholder="Heslo"
+          aria-label="Heslo"
+          autoComplete="current-password"
+          style={{ width: '100%', marginBottom: 8, padding: '8px 12px', borderRadius: 8, border: '0.5px solid #ccc', fontSize: 14 }}
+        />
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <input
             value={city}

@@ -1,5 +1,6 @@
 // Úvodní stránka liborplechac.cz
 // Kontakty a fotku uprav v konstantách níže.
+import Nav from "./Nav";
 import styles from "./page.module.css";
 
 
@@ -180,17 +181,7 @@ const potize = [
 export default function Home() {
   return (
     <div className={styles.page}>
-      <nav className={`${styles.wrap} ${styles.nav}`}>
-        <a href="#top" className={`${styles.heading} ${styles.brand}`}>Libor Plecháč</a>
-        <div className={styles.navLinks}>
-          <a href="#potize">Co řeším</a>
-          <a href="#sluzby">Jak pomůžu</a>
-          <a href="#ai">AI pro firmy</a>
-          <a href="#coo-klub">COO klub</a>
-          <a href="#clovek">Člověk</a>
-          <a href="#kontakt" className={styles.navCta}>Napište mi</a>
-        </div>
-      </nav>
+      <Nav />
 
       <main>
         <section id="top" className={`${styles.wrap} ${styles.hero}`}>

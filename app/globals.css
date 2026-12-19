@@ -12,12 +12,20 @@
 
 html {
   height: 100%;
+  scroll-padding-top: 72px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  /* clip, ne hidden: hidden rozbije position: sticky u menu */
+  overflow-x: clip;
 }
 
 body {
