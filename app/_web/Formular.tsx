@@ -1,18 +1,35 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import styles from "./page.module.css";
+import { PREDVYPLNIT, temata, type Predvyplneni, type Tema } from "./temata";
+import styl from "./web.module.css";
 
-const temata = ["Interim management", "AI pro firmy", "COO klub", "Něco jiného"];
-
-export default function Formular() {
+export default function Formular({ vychozi }: { vychozi?: Tema }) {
   const [stav, setStav] = useState<"psani" | "odesilam" | "hotovo">("psani");
   const [chyba, setChyba] = useState("");
+  const formular = useRef<HTMLFormElement>(null);
   const hotovo = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (stav === "hotovo") hotovo.current?.focus();
   }, [stav]);
+
+  useEffect(() => {
+    function predvyplnit(e: Event) {
+      const { tema, zprava } = (e as CustomEvent<Predvyplneni>).detail;
+      const pole = formular.current?.elements;
+      if (!pole) return;
+      (pole.namedItem("tema") as RadioNodeList).value = tema;
+      const text = pole.namedItem("zprava") as HTMLTextAreaElement;
+      // Rozepsanou zprávu nepřepisujeme
+      if (!text.value.trim() || text.dataset.predvyplneno === text.value) {
+        text.value = zprava;
+        text.dataset.predvyplneno = zprava;
+      }
+    }
+    window.addEventListener(PREDVYPLNIT, predvyplnit);
+    return () => window.removeEventListener(PREDVYPLNIT, predvyplnit);
+  }, []);
 
   async function odeslat(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -36,7 +53,7 @@ export default function Formular() {
 
   if (stav === "hotovo") {
     return (
-      <div ref={hotovo} tabIndex={-1} role="status" className={styles.odeslano}>
+      <div ref={hotovo} tabIndex={-1} role="status" className={styl.odeslano}>
         <h3>Děkuju, zpráva je odeslaná.</h3>
         <p>Ozvu se vám na e-mail, který jste uvedli.</p>
       </div>
@@ -44,13 +61,13 @@ export default function Formular() {
   }
 
   return (
-    <form className={styles.formular} onSubmit={odeslat}>
+    <form ref={formular} className={styl.formular} onSubmit={odeslat}>
       <fieldset>
         <legend>Co řešíte?</legend>
-        <div className={styles.temata}>
+        <div className={styl.temata}>
           {temata.map((t) => (
             <label key={t}>
-              <input type="radio" name="tema" value={t} required />
+              <input type="radio" name="tema" value={t} defaultChecked={t === vychozi} required />
               <span>{t}</span>
             </label>
           ))}
@@ -60,7 +77,7 @@ export default function Formular() {
         Jméno
         <input name="jmeno" autoComplete="name" maxLength={100} required />
       </label>
-      <div className={styles.dvojice}>
+      <div className={styl.dvojice}>
         <label>
           E-mail
           <input name="email" type="email" autoComplete="email" maxLength={200} required />
@@ -74,17 +91,17 @@ export default function Formular() {
         Zpráva
         <textarea name="zprava" rows={5} maxLength={5000} required />
       </label>
-      <div className={styles.past} aria-hidden="true">
+      <div className={styl.past} aria-hidden="true">
         <label>
           Nevyplňujte
           <input name="web" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <p role="alert" className={styles.chyba}>{chyba}</p>
-      <button type="submit" className={styles.btnZluty} disabled={stav === "odesilam"}>
+      <p role="alert" className={styl.chyba}>{chyba}</p>
+      <button type="submit" className={styl.tlacitko} disabled={stav === "odesilam"}>
         {stav === "odesilam" ? "Odesílám…" : "Odeslat zprávu"}
       </button>
-      <p className={styles.souhlas}>Údaje použiju jen k tomu, abych vám odpověděl. Zprávu doručuje služba Resend.</p>
+      <p className={styl.souhlas}>Údaje použiju jen k tomu, abych vám odpověděl. Zprávu doručuje služba Resend.</p>
     </form>
   );
 }

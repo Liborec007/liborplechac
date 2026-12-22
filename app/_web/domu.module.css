@@ -1,0 +1,146 @@
+/* ---------- Úvod ---------- */
+.uvod {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
+  min-height: min(calc(100svh - 74px), 940px);
+  background: var(--smrk);
+  color: #fff;
+}
+.uvodText {
+  align-self: center;
+  display: grid;
+  gap: clamp(22px, 3.4svh, 36px);
+  padding: clamp(28px, 5svh, 72px) clamp(24px, 3vw, 56px) clamp(28px, 5svh, 72px) max(var(--okraj), calc((100vw - 1344px) / 2));
+}
+.uvodText h1 { font-size: clamp(50px, min(7.1vw, 12.2svh), 128px); line-height: 0.95; letter-spacing: -0.02em; }
+.uvodText h1 span { display: block; }
+.uvodText p:not(.volno) { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; max-width: 31em; color: #dbe7e1; }
+.uvodAkce { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; }
+.volno { font-size: 16px; color: var(--mech); }
+.uvodFoto { position: relative; min-height: 420px; }
+.uvodFoto img { object-fit: cover; object-position: 50% 22%; }
+
+/* ---------- Vizitka ---------- */
+.vizitka {
+  max-width: 27em;
+  padding-block: var(--mezera);
+  font: 500 clamp(25px, 3.1vw, 46px)/1.3 var(--serif);
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+}
+.vizitka a { font-weight: 700; word-spacing: 0.04em; text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.17em; text-decoration-color: var(--mech); }
+.vizitka a:hover { text-decoration-color: var(--hacek); }
+
+/* ---------- Zápisky ---------- */
+.titulka { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 36px clamp(32px, 4.6vw, 72px); padding-bottom: var(--mezera); }
+.titulka header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; padding-top: 22px; border-top: 5px solid var(--inkoust); }
+.titulka header h2 { font-size: clamp(30px, 2.9vw, 42px); }
+.obalka { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.hlavni h3 { margin-top: 28px; font-size: clamp(34px, 4.6vw, 68px); }
+.hlavni p { margin-top: 16px; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.5; color: var(--text2); max-width: 33em; }
+.hlavni a:hover h3,
+.vedle a:hover h3 { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; text-decoration-color: var(--hacek); }
+.vedle { display: grid; align-content: start; gap: 40px; }
+.vedle h3 { margin-top: 18px; font-size: clamp(25px, 2.15vw, 32px); line-height: 1.08; }
+.vedle p { margin-top: 10px; color: var(--text2); }
+
+/* ---------- Stěna schránek ---------- */
+.stena { background: var(--smrk); color: #fff; padding-block: var(--mezera); scroll-margin-top: 74px; }
+.stenaRada { display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 9fr); gap: 44px clamp(32px, 3.6vw, 56px); }
+.stenaText h2 { font-size: clamp(40px, 4.7vw, 72px); }
+.stenaText p { margin-top: 26px; font-size: clamp(18px, 1.35vw, 20px); color: #dbe7e1; max-width: 26em; }
+.schranky { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(322px, auto); gap: 8px; padding: 8px; background: #072a20; }
+.schranka { position: relative; display: grid; perspective: 1500px; background: var(--mlha); }
+.vnitrek { display: flex; flex-direction: column; gap: 14px; padding: 28px 26px 24px; color: var(--inkoust); box-shadow: inset 18px 14px 26px -18px rgb(7 42 32 / 0.55); outline-offset: -6px; }
+.vnitrek h3 { font-size: 25px; line-height: 1.08; }
+.reseni { font-size: 17px; line-height: 1.5; }
+.opora { font-size: 15.5px; line-height: 1.45; color: var(--text2); }
+.akce { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 18px; font-size: 16px; }
+.akce a,
+.akce button { min-height: 44px; display: inline-flex; align-items: center; font: 600 16px/1.3 var(--sans); color: inherit; background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--mech); }
+.akce a { font-weight: 700; text-decoration-color: var(--hacek); }
+.akce a:hover,
+.akce button:hover { text-decoration-color: var(--inkoust); }
+.dvirka {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 26px 26px;
+  border: 0;
+  background: var(--jehlici);
+  color: #fff;
+  font: 600 clamp(20px, 1.62vw, 24px)/1.22 var(--serif);
+  text-align: left;
+  cursor: pointer;
+  transform-origin: 0 50%;
+  transition: transform 0.55s cubic-bezier(0.3, 0.1, 0.2, 1), visibility 0s;
+  backface-visibility: hidden;
+}
+.klika { width: 46px; height: auto; fill: var(--mech); }
+.dvirka:hover { transform: rotateY(-13deg); }
+.dvirka:hover .klika,
+.dvirka:focus-visible .klika { fill: var(--hacek); }
+.dvirka:focus-visible { outline-offset: -7px; }
+.otevrena .dvirka { transform: rotateY(-93deg); visibility: hidden; transition: transform 0.55s cubic-bezier(0.3, 0.1, 0.2, 1), visibility 0s 0.55s; }
+
+/* ---------- Služby ---------- */
+.sluzby { padding-block: var(--mezera); scroll-margin-top: 40px; }
+.sluzby h2 { font-size: clamp(30px, 2.9vw, 42px); padding: 22px 0 10px; border-top: 5px solid var(--inkoust); }
+.sluzby ul { list-style: none; }
+.sluzby li { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) minmax(0, 2.6fr); gap: 20px clamp(28px, 4vw, 64px); align-items: center; padding-block: 34px; border-bottom: 1px solid var(--linka); scroll-margin-top: 90px; }
+.sluzby h3 { font-size: clamp(36px, 4.7vw, 70px); }
+.sluzby h3 a { text-decoration: underline transparent; text-decoration-thickness: 0.055em; text-underline-offset: 0.12em; }
+.sluzby li:hover h3 a { text-decoration-color: var(--hacek); }
+.sluzby li p { font-size: clamp(17px, 1.35vw, 19px); color: var(--text2); }
+.sluzbaKresba { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+/* ---------- COO klub ---------- */
+.klub { background: var(--mlha); padding-block: clamp(56px, 7vw, 104px); scroll-margin-top: 74px; }
+.klubRada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 120px); align-items: center; }
+.stoly { display: block; width: 100%; height: auto; }
+.klub h2 { font-size: clamp(42px, 5.6vw, 88px); }
+.klub p { margin-top: 24px; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.5; max-width: 30em; }
+.klub p + p { font-weight: 600; }
+.klub a { margin-top: 34px; }
+
+/* ---------- Člověk ---------- */
+.clovek { position: relative; scroll-margin-top: 74px; }
+.clovek img { display: block; width: 100%; height: min(92svh, 56.25vw, 940px); object-fit: cover; object-position: 50% 12%; }
+/* Pes na fotce začíná na 41 % šířky, text ho nesmí zakrýt */
+.clovekText { position: absolute; left: 0; bottom: 0; width: 39.5%; background: var(--papir); padding: clamp(26px, 2.8vw, 44px) clamp(24px, 2.6vw, 44px) clamp(26px, 2.8vw, 44px) max(var(--okraj), min((100vw - 1344px) / 2, 17vw)); }
+.clovek h2 { font-size: clamp(30px, 2.8vw, 50px); }
+.clovek p { margin: 18px 0 20px; font-size: 18px; color: var(--text2); }
+
+@media (max-width: 1120px) {
+  .stenaRada { grid-template-columns: minmax(0, 1fr); }
+  .schranky { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(290px, auto); }
+  .sluzby li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sluzbaKresba { display: none; }
+  .clovek img { height: auto; aspect-ratio: 16 / 9; }
+  .clovekText { position: static; width: auto; padding: 40px var(--okraj) 72px; }
+}
+@media (max-width: 820px) {
+  .uvod { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .uvodFoto { order: -1; min-height: 0; height: clamp(270px, 42svh, 460px); }
+  .uvodFoto img { object-position: 50% 14%; }
+  .uvodText { padding: 30px var(--okraj) 48px; }
+  .titulka, .klubRada, .sluzby li { grid-template-columns: minmax(0, 1fr); }
+  .sluzby li { gap: 14px; padding-block: 28px; }
+  .stoly { max-width: 460px; margin-inline: auto; }
+}
+@media (max-width: 620px) {
+  .schranky { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .schranka:not(.otevrena) .vnitrek { display: none; }
+  .schranka:not(.otevrena) .dvirka { position: relative; min-height: 124px; }
+  .dvirka { flex-direction: row; align-items: center; padding: 22px 24px; }
+  .klika { flex: none; width: 34px; }
+  .clovek img { aspect-ratio: 1; object-position: 78% 50%; }
+  .clovekText { padding-block: 34px 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dvirka, .otevrena .dvirka { transition: none; }
+  .dvirka:hover { transform: none; }
+}
