@@ -1,0 +1,6 @@
+Písma v této složce jsou šířena pod licencí SIL Open Font License 1.1 (https://openfontlicense.org).
+
+Piazzolla: Copyright 2018 The Piazzolla Project Authors (https://github.com/huertatipografica/piazzolla)
+Libre Franklin: Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin)
+
+Soubory jsou zmenšené na latinku s češtinou a na použité řezy.
