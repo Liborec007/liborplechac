@@ -1,0 +1,87 @@
+/* ---------- Záhlaví služby ---------- */
+.zahlavi { background: var(--smrk); color: #fff; }
+.zahlaviRada { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 44px clamp(36px, 5vw, 88px); align-items: center; padding-block: clamp(44px, 6vw, 96px); }
+.zahlavi h1 { font-size: clamp(42px, 5.7vw, 92px); line-height: 0.98; }
+.zahlavi p { margin: 28px 0 36px; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.5; color: #dbe7e1; max-width: 33em; }
+.zahlaviKresba { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; }
+
+/* ---------- Oddíl: nadpis vlevo, obsah vpravo ---------- */
+.oddil { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px clamp(36px, 5vw, 88px); padding-block: clamp(56px, 7vw, 108px); }
+.oddil > h2 { font-size: clamp(32px, 3.5vw, 54px); }
+.oddil + .oddil,
+section:not(.tmavy) + section:not(.tmavy) > .oddil { padding-top: 0; }
+.tmavy { background: var(--mlha); }
+.velky { font: 500 clamp(22px, 2.15vw, 32px)/1.36 var(--serif); letter-spacing: -0.006em; text-wrap: pretty; }
+.velky + p { margin-top: 26px; font-size: 19px; color: var(--text2); }
+.oddil p a,
+.oddil dd a,
+.oMne p a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--mech); }
+.oddil p a:hover,
+.oddil dd a:hover,
+.oMne p a:hover { text-decoration-color: var(--hacek); }
+
+.seznam > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 36px; padding-block: 24px; border-top: 1px solid var(--linka); }
+.seznam > div:first-child { border-top: 5px solid var(--inkoust); padding-top: 20px; }
+.seznam dt { font: 700 clamp(22px, 1.9vw, 28px)/1.12 var(--serif); letter-spacing: -0.01em; }
+.seznam dd { font-size: 18px; color: var(--text2); }
+.poznamka { margin-top: 24px; font-weight: 600; }
+
+.kroky { list-style: none; counter-reset: krok; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 64px); }
+.kroky li { counter-increment: krok; border-top: 5px solid var(--inkoust); padding-top: 18px; }
+.kroky li::before { content: counter(krok) "."; display: block; font: 700 clamp(44px, 4.4vw, 68px)/1 var(--serif); margin-bottom: 14px; }
+.kroky h3 { font-size: clamp(23px, 1.95vw, 29px); line-height: 1.1; }
+.kroky p { margin-top: 10px; color: var(--text2); }
+
+/* ---------- Otázky ---------- */
+.otazky > div { padding-block: 28px; border-top: 1px solid var(--linka); }
+.otazky > div:first-child { border-top: 5px solid var(--inkoust); padding-top: 20px; }
+.otazky dt { font: 700 clamp(22px, 1.9vw, 28px)/1.16 var(--serif); letter-spacing: -0.01em; }
+.otazky dd { margin-top: 10px; font-size: 18px; color: var(--text2); max-width: 40em; }
+
+/* ---------- COO klub ---------- */
+.klubZahlavi { background: var(--mlha); padding-block: clamp(44px, 6vw, 96px) clamp(36px, 5vw, 72px); }
+.klubZahlavi h1 { font-size: clamp(48px, 8.6vw, 140px); line-height: 0.94; letter-spacing: -0.022em; }
+.klubZahlavi p { margin: 30px 0 34px; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.48; max-width: 34em; }
+.klubStoly { display: block; width: 100%; height: auto; margin-top: clamp(44px, 6vw, 88px); }
+.klubStolyMobil { display: none; }
+
+/* ---------- O mně ---------- */
+.oMne { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 44px clamp(40px, 6vw, 104px); align-items: start; padding-block: clamp(40px, 5.4vw, 88px); }
+.oMne h1 { font-size: clamp(46px, 6.6vw, 108px); line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 32px; }
+.oMne p { font-size: 19px; line-height: 1.6; max-width: 36em; }
+.oMne p + p { margin-top: 20px; }
+.oMne .velky { font-size: clamp(22px, 2.15vw, 32px); line-height: 1.36; margin-bottom: 30px; }
+.oMne .velky + p { margin-top: 0; color: inherit; }
+.oMne img { display: block; width: 100%; height: auto; }
+
+.kariera { background: var(--mlha); padding-block: clamp(56px, 7vw, 108px); scroll-margin-top: 74px; }
+.kariera h2 { font-size: clamp(32px, 3.5vw, 54px); margin-bottom: 40px; }
+.osa { list-style: none; border-top: 5px solid var(--inkoust); }
+.osa li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px clamp(36px, 5vw, 88px); padding-block: 26px; border-bottom: 1px solid var(--linka); }
+.osa h3 { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.14; }
+.osa h3 span { font-weight: 500; }
+.osa p { grid-column: 1; color: var(--text2); font-size: 17px; }
+.draha { grid-column: 2; grid-row: 1 / span 2; position: relative; min-height: 62px; background: linear-gradient(var(--linka), var(--linka)) 0 15px / 100% 1px no-repeat; }
+.pruh { position: absolute; top: 6px; height: 19px; background: var(--smrk); }
+.ted .pruh { background: var(--hacek); }
+.obdobi { position: absolute; top: 33px; font-size: 16px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.fotky { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-block: clamp(56px, 7vw, 108px) 0; }
+.fotky img { display: block; width: 100%; height: auto; }
+.fotky + section > .oddil { padding-top: clamp(40px, 4.6vw, 68px); }
+
+.motto { margin-top: 48px; font: 700 clamp(28px, 3.2vw, 48px)/1.12 var(--serif); letter-spacing: -0.012em; text-wrap: balance; }
+
+@media (max-width: 1000px) {
+  .zahlaviRada, .oddil, .oMne { grid-template-columns: minmax(0, 1fr); }
+  .zahlaviKresba { max-width: 560px; }
+  .oMne img { max-width: 560px; order: -1; }
+}
+@media (max-width: 720px) {
+  .fotky { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fotky img:first-child { grid-column: 1 / -1; aspect-ratio: 1; object-fit: cover; object-position: 50% 70%; }
+  .seznam > div, .kroky, .osa li { grid-template-columns: minmax(0, 1fr); }
+  .osa p, .draha { grid-column: 1; grid-row: auto; }
+  .klubStoly { display: none; }
+  .klubStolyMobil { display: block; width: 100%; max-width: 460px; height: auto; margin: 44px auto 0; }
+}
