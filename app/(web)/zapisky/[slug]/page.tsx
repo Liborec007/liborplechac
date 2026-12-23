@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import portret from "../../../../public/libor-plechac.jpg";
+import portret from "../../../../public/libor-plechac-provozni-reditel.jpg";
 import { cz, Cz } from "../../../_web/cestina";
 import Kontakt from "../../../_web/Kontakt";
 import { JsonLd, meta, WEB } from "../../../_web/seo";
