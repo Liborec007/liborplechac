@@ -1,4 +1,5 @@
 // Společný obal veřejného webu. /eatsmart a /redbull.kiki.eli mají vlastní vzhled a sem nepatří.
+import { Analytics } from "@vercel/analytics/next";
 import localFont from "next/font/local";
 import Hlavicka from "../_web/Hlavicka";
 import Paticka from "../_web/Paticka";
@@ -16,6 +17,8 @@ export default function WebLayout({ children }: { children: React.ReactNode }) {
       <main id="obsah">{children}</main>
       <Paticka />
       <JsonLd data={osoba} />
+      {/* Měření bez cookies, jen na veřejném webu. */}
+      <Analytics />
     </div>
   );
 }

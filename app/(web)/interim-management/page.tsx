@@ -91,6 +91,12 @@ export default function InterimManagement() {
             <p>Směrnice, jasné odpovědnosti a člověk, který to povede dál.</p>
           </li>
         </ol>
+        <p className={styl.poznamka}>
+          Háček si můžete zkusit najít sami.{" "}
+          <a href="/ke-stazeni/kontrolni-list-ktera-pobocka-prodelava.pdf" download>
+            Stáhněte si kontrolní list na jednu stranu (PDF)
+          </a>
+        </p>
       </Oddil>
       <Oddil nadpis="Kde jsem to dělal">
         <dl className={styl.seznam}>

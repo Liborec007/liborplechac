@@ -198,6 +198,11 @@ export const zapisky: Zapisek[] = [
           Celé to má jednu nevýhodu: za měsíc to musíte udělat znovu. Kdo vydrží půl roku, přestane se na poradách
           dohadovat, protože má před sebou čísla, kterým všichni rozumí.
         </p>
+        <p className={styl.stahnout}>
+          <a href="/ke-stazeni/kontrolni-list-ktera-pobocka-prodelava.pdf" download>
+            Stáhnout kontrolní list (PDF, 1 strana)
+          </a>
+        </p>
       </>
     ),
   },

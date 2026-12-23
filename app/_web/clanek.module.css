@@ -31,6 +31,7 @@
 .text strong { font-weight: 750; }
 .text a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--mech); }
 .text a:hover { text-decoration-color: var(--hacek); }
+.stahnout a { font-weight: 750; text-decoration-color: var(--hacek); }
 .navazuje { border-top: 5px solid var(--inkoust); padding-top: 22px; margin-top: 2.4em; }
 
 .postup { list-style: none; counter-reset: krok; }

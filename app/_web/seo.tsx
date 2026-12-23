@@ -5,7 +5,7 @@ export const LINKEDIN = "https://www.linkedin.com/in/liborplechac/";
 
 /** Metadata stránky: titulek, popis, kanonická adresa a náhled při sdílení. */
 export function meta(m: { titulek: string; popis: string; cesta: string; nahled?: string; clanek?: string }): Metadata {
-  const obrazek = { url: m.nahled ?? "/nahledy/domu.jpg", width: 1200, height: 630, alt: m.titulek };
+  const obrazek = { url: m.nahled ?? "/nahledy/domu-portret.jpg", width: 1200, height: 630, alt: m.titulek };
   return {
     title: m.titulek,
     description: m.popis,
