@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import les from "../../../public/beskydy-les.jpg";
-import portret from "../../../public/libor-plechac-provozni-reditel.jpg";
+import portret from "../../../public/libor-plechac.jpg";
 import trail from "../../../public/libor-plechac-trail.jpg";
 import zima from "../../../public/libor-plechac-zima.jpg";
 import { cz, Cz } from "../../_web/cestina";
@@ -46,7 +46,7 @@ export default function OMne() {
             </p>
           </Cz>
         </div>
-        <Image src={portret} alt="Libor Plecháč, provozní ředitel" sizes="(max-width: 820px) 100vw, 40vw" preload />
+        <Image src={portret} alt="Libor Plecháč" sizes="(max-width: 820px) 100vw, 40vw" preload />
       </header>
 
       <section id="kariera" className={styl.kariera}>
