@@ -39,6 +39,10 @@ export default function SkoleniAi() {
           odpoved: "U vás ve firmě. Jsem z Ostravy a jezdím po celé České republice.",
         },
         {
+          otazka: "Jak dlouho školení trvá?",
+          odpoved: "Půl dne nebo celý den. Když dává smysl rozdělit ho do víc setkání, domluvíme se.",
+        },
+        {
           otazka: "Kolik školení AI stojí?",
           odpoved:
             "Podle počtu lidí a rozsahu. Napište mi, kolik vás bude a co chcete řešit, a pošlu vám konkrétní cenu.",
@@ -104,6 +108,19 @@ export default function SkoleniAi() {
             <p>Po čase se vrátíme k tomu, co lidé opravdu používají a co je potřeba ještě ukázat.</p>
           </li>
         </ol>
+      </Oddil>
+      <Oddil nadpis="Formáty">
+        <dl className={styl.seznam}>
+          <div>
+            <dt>Půl dne</dt>
+            <dd>Pro tým, který s AI začíná. Co do ní nepatří, jak se jí ptát a vlastní úlohy vyzkoušené na místě.</dd>
+          </div>
+          <div>
+            <dt>Celý den</dt>
+            <dd>Pro tým, který chce odejít s hotovými zadáními na svoji práci: e-maily, reporty, analýzy a plánování.</dd>
+          </div>
+        </dl>
+        <p className={styl.poznamka}>Cenu pošlu podle počtu lidí a rozsahu.</p>
       </Oddil>
       <Oddil nadpis="Proč se mnou">
         <p className={styl.velky}>
