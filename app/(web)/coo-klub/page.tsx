@@ -49,6 +49,26 @@ export default function CooKlub() {
           často se sejdeme, kdo u stolu bude sedět a o čem se bude mluvit.
         </p>
       </Oddil>
+      <Oddil nadpis="Jak se přidat" tmavy>
+        <ol className={styl.kroky}>
+          <li>
+            <h3>Napíšete mi</h3>
+            <p>Z jakého jste města, ve které firmě řídíte provoz a co chcete u stolu probrat.</p>
+          </li>
+          <li>
+            <h3>Zavoláme si</h3>
+            <p>Krátce, ať víme, že to dává smysl oběma.</p>
+          </li>
+          <li>
+            <h3>Složíme stůl</h3>
+            <p>Jakmile bude v jednom městě dost lidí, domluvíme první termín.</p>
+          </li>
+          <li>
+            <h3>Sejdeme se</h3>
+            <p>Jak často a o čem, určí ti, kdo u prvního stolu budou sedět.</p>
+          </li>
+        </ol>
+      </Oddil>
       <Kontakt
         nadpis="Jedna židle je vaše."
         text="Napište, z jakého jste města, ve které firmě řídíte provoz a co byste u stolu chtěli probrat."
