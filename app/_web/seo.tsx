@@ -36,7 +36,7 @@ export const osoba = {
       "@id": `${WEB}/#libor`,
       name: "Libor Plecháč",
       url: WEB,
-      image: `${WEB}/libor-plechac.jpg`,
+      image: `${WEB}/libor-plechac-provozni-reditel.jpg`,
       jobTitle: "Provozní ředitel (COO), Interim manažer, školitel AI",
       description:
         "Provozní ředitel z Ostravy. Firmám pomáhá jako Interim manažer, školí umělou inteligenci a automatizuje provozní a administrativní práci.",
