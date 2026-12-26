@@ -120,8 +120,8 @@ export default function Domu() {
             <h2>Zakládám COO klub</h2>
             <p>
               <Cz>
-                Komunita provozních ředitelů v Česku. Pravidelná setkání, sdílení praxe a čísel mezi lidmi, kteří řeší
-                to samé: jak firmu dostat do chodu a udržet ji ziskovou.
+                Klub, kde se neřeší vize, ale co v pondělí ráno nefunguje. Přinesete problém, který vás pálí, a rozeberou
+                ho s vámi lidé, kteří sami řídí provoz. Hledám prvních deset.
               </Cz>
             </p>
             <p>{cz("Ostrava, Brno, Praha a Plzeň. Jedna židle je vaše.")}</p>

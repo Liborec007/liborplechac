@@ -10,7 +10,7 @@ import web from "../../_web/web.module.css";
 export const metadata: Metadata = meta({
   titulek: "COO klub: komunita provozních ředitelů | Libor Plecháč",
   popis:
-    "Zakládám klub provozních ředitelů v Česku. Pravidelná setkání, sdílení praxe a čísel. Ostrava, Brno, Praha a Plzeň.",
+    "Klub, kde se neřeší vize, ale co v pondělí ráno nefunguje. Hledám prvních deset provozních ředitelů. Ostrava, Brno, Praha a Plzeň.",
   cesta: "/coo-klub",
   nahled: "/nahledy/coo-klub.jpg",
 });
@@ -23,7 +23,7 @@ export default function CooKlub() {
           <h1>Zakládám COO klub</h1>
           <p>
             {cz(
-              "Komunita provozních ředitelů v Česku. Pravidelná setkání, sdílení praxe a čísel mezi lidmi, kteří řeší to samé: jak firmu dostat do chodu a udržet ji ziskovou.",
+              "Klub, kde se neřeší vize, ale co v pondělí ráno nefunguje. Hledám prvních deset lidí, co drží firmy v chodu. Žádné networkingové kafíčko.",
             )}
           </p>
           <a href="#kontakt" className={web.tlacitko}>Chci být u zrodu</a>
@@ -37,15 +37,36 @@ export default function CooKlub() {
           prostě ti, komu v pátek večer zvoní telefon.
         </p>
       </Oddil>
-      <Oddil nadpis="O čem to bude">
+      <Oddil nadpis="Proč u toho být">
+        <dl className={styl.seznam}>
+          <div>
+            <dt>Přinesete problém, odnesete řešení</dt>
+            <dd>
+              {cz("Každý člen dá na stůl jednu věc, která ho v provozu pálí. Devět dalších provozních ředitelů ji s ním rozebere. Bez teorie, z vlastní praxe.")}
+            </dd>
+          </div>
+          <div>
+            <dt>Víte, co funguje, dřív než to koupíte</dt>
+            <dd>
+              {cz("Než zaplatíte robota, software nebo AI, zeptáte se lidí, kteří podobnou věc už vybírali. Špatně vybraný dodavatel bývá dražší než dobrá rada.")}
+            </dd>
+          </div>
+          <div>
+            <dt>Společně nakoupíme líp</dt>
+            <dd>
+              {cz("Chci pro členy domluvit klubové ceny na digitalizaci, robotizaci a AI agenty. Cíl je jednoduchý: aby se vám členství vrátilo na první zakázce.")}
+            </dd>
+          </div>
+        </dl>
+      </Oddil>
+      <Oddil nadpis="Co budeme řešit">
         <p className={styl.velky}>
-          O věcech, které se na konferencích neprobírají. Odpisy, směny, sklady, výpadky, lidi, kteří odcházejí, a
-          čísla, která nesedí. Každý přinese něco ze své praxe a odnese si to, co už vyřešil někdo jiný.
+          {cz("Logistiku, sklady, směny, robotizaci, digitalizaci a AI. Výpadky, lidi, kteří odcházejí, a čísla, která nesedí. Proto první desítku skládám tak, aby byl každý silný v něčem jiném.")}
         </p>
       </Oddil>
       <Oddil nadpis="V jaké je to fázi">
         <p className={styl.velky}>
-          Na začátku. Hledám první členy v Ostravě, Brně, Praze a Plzni. Kdo se ozve teď, bude rozhodovat o tom, jak
+          Na začátku. Hledám prvních deset členů v Ostravě, Brně, Praze a Plzni a s každým mluvím osobně. Kdo se ozve teď, bude rozhodovat o tom, jak
           často se sejdeme, kdo u stolu bude sedět a o čem se bude mluvit.
         </p>
       </Oddil>
